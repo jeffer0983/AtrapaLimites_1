@@ -1,0 +1,6 @@
+{
+  "name": "Atrapa la Respuesta - Límites Puntuales",
+  "description": "Un juego educativo e interactivo de plataformas donde atrapas burbujas con respuestas para calcular límites puntuales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
