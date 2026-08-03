@@ -2110,12 +2110,16 @@ function doGet(e) {
           const q = this.currentQuestion;
           if (!q) return;
 
-          // Arreglo de opciones (1 correcta y 3 distractores)
+          // Definir color uniforme para todas las burbujas según el nivel (variación entre azul claro, verde y violeta)
+          const levelColors = ['#00f3ff', '#39ff14', '#bd00ff']; // Nivel 1: Azul claro, Nivel 2: Verde, Nivel 3: Violeta, etc.
+          const currentLevelColor = levelColors[(this.level - 1) % levelColors.length] || '#00f3ff';
+
+          // Arreglo de opciones (1 correcta y 3 distractores) con el mismo color uniforme por nivel
           const options = [
-            { val: q.ans, isCorrect: true, color: '#39ff14' },
-            { val: q.dist[0], isCorrect: false, color: '#ff00ff' },
-            { val: q.dist[1], isCorrect: false, color: '#00f3ff' },
-            { val: q.dist[2], isCorrect: false, color: '#bd00ff' }
+            { val: q.ans, isCorrect: true, color: currentLevelColor },
+            { val: q.dist[0], isCorrect: false, color: currentLevelColor },
+            { val: q.dist[1], isCorrect: false, color: currentLevelColor },
+            { val: q.dist[2], isCorrect: false, color: currentLevelColor }
           ];
 
           // Mezclar opciones
